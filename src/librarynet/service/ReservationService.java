@@ -1,0 +1,3 @@
+package librarynet.service;
+import java.util.*;import librarynet.entity.*;import librarynet.dsa.LibraryAlgorithms;
+public class ReservationService {private List<Reservation>list;private int next;public ReservationService(List<Reservation>x){list=x;next=x.size()+1;}public Reservation reserve(int b,int m){Reservation x=Reservation.create(next++,b,m);list.add(x);return x;}public boolean cancel(int id){for(Reservation x:list)if(x.getId()==id){x.cancel();return true;}return false;}public List<Reservation>member(int id){List<Reservation>o=new ArrayList<Reservation>();for(Reservation x:list)if(x.getMemberId()==id)o.add(x);return o;}public List<ActivitySlot>schedule(List<ActivitySlot>x){return LibraryAlgorithms.activitySelection(x);}}

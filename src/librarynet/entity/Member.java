@@ -1,0 +1,2 @@
+package librarynet.entity;
+public class Member {private int id;private String name,email,phone,type,joinDate;public Member(int id,String n,String e,String p,String t,String j){this.id=id;name=n;email=e;phone=p;type=t;joinDate=j;}public static Member fromCsv(String s){String[]p=s.split(",",-1);return new Member(Integer.parseInt(p[0]),p[1],p[2],p[3],p[4],p[5]);}public String csv(){return id+","+name+","+email+","+phone+","+type+","+joinDate;}public int getId(){return id;}public String details(){return id+" | "+name+" | "+email+" | "+phone+" | "+type+" | joined="+joinDate;}}
